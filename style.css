@@ -1,0 +1,76 @@
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#000;color:#fff;font-family:'Segoe UI',Arial,sans-serif;user-select:none;-webkit-user-select:none}
+#game{position:fixed;inset:0;width:100%;height:100%;display:block}
+.hidden{display:none!important}
+#hud{position:fixed;inset:0;pointer-events:none;text-shadow:0 2px 4px #000,0 0 8px #000}
+.big{font-family:Impact,'Arial Black',sans-serif}
+
+#call{position:absolute;left:24px;top:24px;width:min(440px,60vw);display:flex;gap:12px;align-items:center;background:rgba(0,0,0,.55);border-left:4px solid #ffd33d;padding:10px 14px;border-radius:6px}
+#call img{width:68px;height:68px;border-radius:50%;object-fit:cover;border:3px solid #fff;flex:none}
+#callName{font-weight:800;color:#ffd33d;font-size:15px;letter-spacing:1px;text-transform:uppercase}
+#callText{font-size:17px;line-height:1.25;margin-top:2px}
+
+#moneyBox{position:absolute;right:30px;top:20px;text-align:right}
+#money{font-family:Impact,'Arial Black',sans-serif;font-size:46px;color:#8fe26a;letter-spacing:2px;-webkit-text-stroke:1px #1c3b12;text-shadow:3px 3px 0 #0b1c07}
+#objective{position:absolute;right:30px;top:80px;max-width:360px;text-align:right;background:rgba(0,0,0,.5);padding:8px 14px;border-right:4px solid #ffd33d;border-radius:4px}
+#objTitle{font-weight:800;font-size:18px;color:#ffd33d;text-transform:uppercase;letter-spacing:1px}
+#objSub{font-size:15px;margin-top:3px}
+#timer{position:absolute;left:50%;top:18px;transform:translateX(-50%);font-family:Impact,'Arial Black',sans-serif;font-size:54px;letter-spacing:3px;text-shadow:3px 3px 0 #000}
+#timer.low{color:#ff5a4d}
+#cakeBox{position:absolute;left:50%;top:84px;transform:translateX(-50%);font-weight:800;letter-spacing:2px;display:flex;gap:10px;align-items:center}
+#cakeBar{width:200px;height:14px;background:rgba(0,0,0,.6);border:2px solid #fff;border-radius:8px;overflow:hidden}
+#cakeFill{height:100%;width:100%;background:linear-gradient(90deg,#ff7ab8,#ffd0e6);transition:width .2s}
+#crosshair{position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2px 0 0 -2px;border-radius:50%;background:rgba(255,255,255,.8);box-shadow:0 0 3px #000}
+#prompt{position:absolute;left:50%;bottom:24%;transform:translateX(-50%);background:rgba(0,0,0,.6);padding:8px 18px;border-radius:6px;font-size:20px;font-weight:700;border:2px solid #fff}
+#banner{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%);text-align:center;font-family:Impact,'Arial Black',sans-serif;font-size:clamp(40px,7vw,96px);letter-spacing:4px;color:#fff;text-shadow:4px 4px 0 #000;animation:pop .35s ease-out;white-space:nowrap}
+#banner small{display:block;font-family:'Segoe UI',Arial,sans-serif;font-size:26px;letter-spacing:1px;margin-top:6px;font-weight:700}
+@keyframes pop{from{transform:translate(-50%,-50%) scale(1.6);opacity:0}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
+#passed{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);text-align:center;animation:fadeIn .5s}
+#passedTitle{font-family:Impact,'Arial Black',sans-serif;font-size:clamp(36px,6.2vw,84px);white-space:nowrap;letter-spacing:5px;color:#ffd33d;-webkit-text-stroke:2px #5b3d00;text-shadow:5px 5px 0 #000}
+#passedName{font-size:28px;font-weight:800;letter-spacing:2px;margin-top:6px;text-transform:uppercase}
+#passedReward{font-family:Impact,'Arial Black',sans-serif;font-size:56px;color:#8fe26a;margin-top:10px;text-shadow:3px 3px 0 #000}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+#minimapWrap{position:absolute;left:22px;bottom:22px;width:220px;height:220px;border-radius:50%;border:5px solid rgba(255,255,255,.9);overflow:hidden;box-shadow:0 0 0 3px rgba(0,0,0,.6),0 6px 16px #000;background:#222}
+#minimap{width:100%;height:100%;display:block}
+#heroCard{position:absolute;left:260px;bottom:30px;display:flex;gap:10px;align-items:center}
+#heroImg{width:58px;height:58px;border-radius:50%;object-fit:cover;border:3px solid #fff}
+#heroName{font-weight:800;letter-spacing:1px;text-transform:uppercase}
+#progBar{width:170px;height:10px;background:rgba(0,0,0,.6);border:2px solid #fff;border-radius:6px;margin:4px 0;overflow:hidden}
+#progFill{height:100%;width:0;background:linear-gradient(90deg,#ffd33d,#ff7a3d);transition:width .6s}
+#progText{font-size:12px;opacity:.9}
+#speedBox{position:absolute;right:30px;bottom:50px;font-family:Impact,'Arial Black',sans-serif;font-size:60px;letter-spacing:2px}
+#speedBox small{font-size:22px;font-family:'Segoe UI',Arial,sans-serif;font-weight:700}
+#radioBox{position:absolute;right:30px;bottom:24px;font-size:16px;font-weight:700;color:#ffd33d}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;transition:opacity .4s}
+#flash.on{opacity:.55;transition:none}
+
+#menu{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 30% 20%,rgba(255,138,61,.9) 0%,rgba(216,58,122,.88) 45%,rgba(42,27,94,.92) 100%);z-index:10;overflow:auto}
+.menuInner{text-align:center;padding:20px;max-width:900px}
+.tag{display:inline-block;background:#000;color:#ffd33d;padding:4px 14px;font-weight:800;letter-spacing:3px;text-transform:uppercase;font-size:13px;border-radius:3px}
+#menu h1{font-family:Impact,"Arial Black",sans-serif;font-size:clamp(40px,7.5vw,100px);letter-spacing:4px;white-space:nowrap;margin:8px 0;color:#fff;text-shadow:6px 6px 0 #000,0 0 30px rgba(255,211,61,.6)}
+.heroes{display:flex;justify-content:center;align-items:center;gap:26px;margin:6px 0 14px}
+.heroes figure{width:150px}
+.heroes img{width:150px;height:150px;object-fit:cover;border:6px solid #fff;border-radius:6px;box-shadow:0 8px 20px rgba(0,0,0,.6);transform:rotate(-3deg)}
+.heroes figure+.plus+figure img{transform:rotate(3deg)}
+.heroes figcaption{margin-top:8px;font-weight:800;letter-spacing:2px;text-shadow:2px 2px 0 #000}
+.heroes figcaption b{font-size:12px;color:#ffd33d;letter-spacing:1px}
+.plus{font-family:Impact,sans-serif;font-size:60px;text-shadow:3px 3px 0 #000}
+#menuSub{font-size:20px;margin-bottom:16px;text-shadow:2px 2px 0 #000}
+#btnStart,#btnContinue{font-family:Impact,'Arial Black',sans-serif;font-size:34px;letter-spacing:4px;padding:12px 50px;background:#ffd33d;color:#111;border:4px solid #000;border-radius:8px;cursor:pointer;box-shadow:0 6px 0 #000;transition:transform .1s}
+#btnStart:hover,#btnContinue:hover{transform:translateY(-2px) scale(1.04)}
+#btnStart:active,#btnContinue:active{transform:translateY(4px);box-shadow:0 2px 0 #000}
+.keys{display:grid;grid-template-columns:1fr 1fr;gap:6px 26px;max-width:640px;margin:22px auto 10px;text-align:left;font-size:15px;text-shadow:1px 1px 0 #000}
+.keys b{color:#ffd33d}
+.note{font-size:13px;opacity:.85;text-shadow:1px 1px 0 #000}
+
+#finale{position:fixed;inset:0;z-index:9;display:flex;align-items:center;justify-content:center;background:rgba(20,8,50,.72)}
+#confetti{position:absolute;inset:0;width:100%;height:100%}
+.finaleCard{position:relative;text-align:center;max-width:760px;padding:22px 34px;background:linear-gradient(160deg,rgba(255,138,61,.95),rgba(216,58,122,.95));border:5px solid #fff;border-radius:14px;box-shadow:0 10px 50px #000;animation:pop2 .6s ease-out}
+@keyframes pop2{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.finaleCard h2{font-family:Impact,'Arial Black',sans-serif;font-size:clamp(30px,5vw,56px);letter-spacing:3px;text-shadow:4px 4px 0 #000;color:#ffe15a}
+.finPhotos{display:flex;justify-content:center;gap:30px;margin:14px 0}
+.finPhotos div{display:flex;flex-direction:column;gap:6px;font-weight:800;letter-spacing:2px;text-shadow:2px 2px 0 #000}
+.finPhotos img{width:150px;height:150px;object-fit:cover;border:6px solid #fff;border-radius:6px;box-shadow:0 6px 16px rgba(0,0,0,.6)}
+.finPhotos div:first-child img{transform:rotate(-4deg)}.finPhotos div:last-child img{transform:rotate(4deg)}
+#finText{font-size:19px;line-height:1.45;margin-bottom:16px;text-shadow:1px 1px 0 #000}

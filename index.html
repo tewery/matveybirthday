@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Матвей-Сити — 12 лет!</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div id="hud" class="hidden">
+  <div id="call" class="hidden"><img id="callImg" alt=""><div><div id="callName"></div><div id="callText"></div></div></div>
+  <div id="moneyBox"><div id="money">$0</div></div>
+  <div id="objective"><div id="objTitle"></div><div id="objSub"></div></div>
+  <div id="timer" class="hidden"></div>
+  <div id="cakeBox" class="hidden">ТОРТ <div id="cakeBar"><div id="cakeFill"></div></div></div>
+  <div id="crosshair"></div>
+  <div id="prompt" class="hidden"></div>
+  <div id="banner" class="hidden"></div>
+  <div id="passed" class="hidden"><div id="passedTitle">МИССИЯ ВЫПОЛНЕНА!</div><div id="passedName"></div><div id="passedReward"></div></div>
+  <div id="minimapWrap"><canvas id="minimap" width="220" height="220"></canvas></div>
+  <div id="heroCard"><img id="heroImg" alt=""><div><div id="heroName"></div><div id="progBar"><div id="progFill"></div></div><div id="progText">День рождения: 0/5</div></div></div>
+  <div id="speedBox" class="hidden"><span id="speed">0</span> <small>км/ч</small></div>
+  <div id="radioBox"></div>
+  <div id="flash"></div>
+</div>
+
+<div id="menu">
+  <div class="menuInner">
+    <div class="tag">специальный выпуск</div>
+    <h1 id="menuTitle">МАТВЕЙ-СИТИ</h1>
+    <div class="heroes">
+      <figure><img id="menuHero" alt=""><figcaption>МАТВЕЙ<br><b>именинник, 12 лет</b></figcaption></figure>
+      <div class="plus">+</div>
+      <figure><img id="menuBro" alt=""><figcaption>БРАТ<br><b>напарник по миссиям</b></figcaption></figure>
+    </div>
+    <p id="menuSub">Игра-подарок на день рождения. 5 миссий, целый город и тачки!</p>
+    <button id="btnStart">ИГРАТЬ</button>
+    <div class="keys">
+      <span><b>Мышь</b> — смотреть</span><span><b>W A S D</b> — идти / ехать</span>
+      <span><b>Shift</b> — бежать</span><span><b>Пробел</b> — прыжок / ручник</span>
+      <span><b>E</b> — сесть / выйти</span><span><b>H</b> — гудок</span>
+      <span><b>R</b> — радио</span><span><b>V</b> — вид из машины</span>
+      <span><b>B</b> — «С днём рождения» гудком</span><span><b>M</b> — звук вкл/выкл</span>
+    </div>
+    <div class="note">Играть лучше на компьютере с клавиатурой и мышкой. Esc — пауза.</div>
+  </div>
+</div>
+
+<div id="finale" class="hidden">
+  <canvas id="confetti"></canvas>
+  <div class="finaleCard">
+    <h2 id="finTitle"></h2>
+    <div class="finPhotos"><div><img id="finHero" alt=""><span id="finHeroName"></span></div><div><img id="finBro" alt=""><span id="finBroName"></span></div></div>
+    <div id="finText"></div>
+    <button id="btnContinue">КАТАТЬСЯ ДАЛЬШЕ</button>
+  </div>
+</div>
+
+<script src="three.min.js"></script>
+<script src="photos.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
